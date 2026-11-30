@@ -11,7 +11,7 @@ Canonical source: `procrastinate-games/game-template/PLATFORM.md`. All game repo
 ## Platform publishing contract
 
 - The game is a static browser build: client code only, no required backend or external runtime services. Use npm; `npm ci` and `npm run build` must work, and the build writes the complete game to `dist/`, including `dist/game.json` copied from `public/game.json`. Game tests go in `npm test`.
-- Before pushing, run `npm test`, `npm run build` and `npx --yes github:procrastinate-games/game-publisher#v1` (checks `game.json` locally).
+- Before pushing, run `npm test`, `npm run build` and `npx --yes github:procrastinate-games/game-publisher#v2` (checks `game.json` locally; use the version from the game's `publish.yml`).
 - Repository name = game slug. Public game URL: `https://<slug>.procrastinate.games/`. Keep `useCustomDomain: true` in `public/game.json`; the shared publisher attaches the subdomain and verifies HTTPS before refreshing the portal. Worker name stays `pg-<slug>`; its workers.dev URL remains available.
 - Support iframe embedding and relative asset URLs (`base: './'` for Vite); never navigate the parent window.
 - Devices: new games support desktop and mobile (keyboard and touch, layouts from 360 px through landscape). Desktop-only needs an explicit owner-approved exception recorded in the gameplan; complexity alone is not an exception. Set `supportedDevices` in `public/game.json` to what actually works (`["desktop", "mobile"]` or `["desktop"]`) and describe the real controls.
@@ -20,7 +20,7 @@ Canonical source: `procrastinate-games/game-template/PLATFORM.md`. All game repo
 - Saves: new localStorage keys use the prefix `pg:<slug>:`. Never rename, reset or migrate existing save keys or formats without explicit instructions.
 - Assets: commit them as regular files, each at most 25 MiB (Cloudflare limit). No trackers, advertising or unlicensed third-party assets.
 - When playable: fill every field in `public/game.json` with English catalog text, set `slug` to the repository name, add `public/cover.webp` (960×600) and set `status` to `published`. `draft` skips deployment; `hidden` deploys without a catalog card.
-- Publishing runs in the shared [game-publisher](https://github.com/procrastinate-games/game-publisher) workflow. Do not change `.github/workflows/publish.yml` or the Worker name, and do not add another deploy workflow. Never add tokens or secrets to code.
+- Publishing runs in the shared [game-publisher](https://github.com/procrastinate-games/game-publisher) workflow. Do not change `.github/workflows/publish.yml`, except to change the publisher version (`@v1` → `@v2`) when the owner approves moving a game. Do not change the Worker name, and do not add another deploy workflow. Never add tokens or secrets to code.
 - Push to `main` to publish. Check GitHub Actions for the URL and outcome; the portal refreshes automatically.
 - Commit author and committer: `kifrip <25287470+kifrip@users.noreply.github.com>`.
 

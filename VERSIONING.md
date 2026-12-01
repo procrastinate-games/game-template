@@ -21,9 +21,14 @@ This is mandatory for new games and for the next player-facing update of an exis
 
 ## UI, manifest and feedback integration
 
-New/updated games should expose their release version in the main and pause/settings menus as part of versioning implementation, using the authoritative value rather than a separately maintained label. Bind build identity to the same artifact. Do not claim this exists in an old game after only adding Markdown instructions.
+New and updated games must follow the platform display standard using CI/CD-injected build metadata (`VITE_GAME_VERSION`, `VITE_GAME_COMMIT`, `VITE_BUILD_DATE` from `game-publisher` `v3`, falling back to `package.json` version in local dev), rather than a separately maintained label:
 
-The shared manifest/build metadata contract and website feedback plumbing are tracked in TODO.md. Coordinate any manifest extension with publisher/portal validation; do not invent unsupported fields or change `schemaVersion` unilaterally. Feedback must identify the version actually running in the player's tab, including an old tab after a new release, rather than blindly attaching the newest catalog version.
+- **Portal game page:** displays `v1.3.0 · a8f3c21` (version + 7-char commit hash) unobtrusively when present in `dist/game.json`.
+- **Main menu:** display only the version number (`v1.3.0`) in a bottom corner as a small, unobtrusive label matching the game's design.
+- **Settings / About (if present):** display version, commit hash, build date, and a copy button for this build info.
+- **During gameplay:** do NOT display the version.
+
+Feedback attaches the portal catalog's published `version` and short `commit` (7 chars) via the Google Form prefill (`#14`); replacing Google Forms with a built-in modal form is tracked separately in `pg-website#37`. Do not invent unsupported manifest fields or change `schemaVersion` unilaterally.
 
 ## Minimum release check
 

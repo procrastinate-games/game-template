@@ -20,6 +20,7 @@ Canonical source: `procrastinate-games/game-template/PLATFORM.md`. All game repo
 - Saves: new localStorage keys use the prefix `pg:<slug>:`. Never rename, reset or migrate existing save keys or formats without explicit instructions.
 - Assets: commit them as regular files, each at most 25 MiB (Cloudflare limit). No trackers, advertising or unlicensed third-party assets.
 - When playable: fill every field in `public/game.json` with English catalog text, set `slug` to the repository name, add `public/cover.webp` (960×600) and set `status` to `published`. `draft` skips deployment; `hidden` deploys without a catalog card.
+- `lastModified` in `public/game.json` is the date (UTC) of the last change to the game itself: code, levels, art or audio. Do not change it for metadata, description, address, publisher or documentation updates.
 - Publishing runs in the shared [game-publisher](https://github.com/procrastinate-games/game-publisher) workflow. Do not change `.github/workflows/publish.yml`, except to change the publisher version (`@v1` → `@v2`) when the owner approves moving a game. Do not change the Worker name, and do not add another deploy workflow. Never add tokens or secrets to code.
 - Push to `main` to publish. Check GitHub Actions for the URL and outcome; the portal refreshes automatically.
 - Commit author and committer: `kifrip <25287470+kifrip@users.noreply.github.com>`.

@@ -4,6 +4,8 @@
 
 ## Load the workflow
 
+When the owner requests new games for Procrastinate Games without a specific concept, first consult the owner’s private idea backlog (issue `#57` in the authorized portal repository). If you cannot read it, ask the owner for the relevant ideas. Never guess its contents. Select only IDs the owner requests or explicitly authorizes. Do not start the entire backlog just because issues are open. Reading or selecting an idea does not authorize automatic implementation or publication.
+
 1. Prefer an installed skill: `npx skills add playableintelligence/game-creator` (optionally `-a claude-code`, `-a codex`, …). A link in AGENTS.md does not install anything, and nothing installs it in GitHub Actions.
 2. Without native skills, read the upstream [make-game entrypoint](https://github.com/PlayableIntelligence/game-creator/blob/main/skills/make-game/SKILL.md) and only the linked phase documents you need, resolving relative links against the upstream repository. If neither route works, say so instead of guessing the skill's rules.
 3. Default to `make-game`, including its idea phase and project docs. Use `viral-game` only when the user asks for a quick one-session game, with the overrides listed below.
